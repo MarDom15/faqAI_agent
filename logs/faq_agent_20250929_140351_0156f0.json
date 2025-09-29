@@ -1,0 +1,7 @@
+{
+  "timestamp": "2025-09-29T14:03:51.578776+00:00",
+  "question": "How do I install Kafka in Python?",
+  "answer": "Error with Hugging Face API.",
+  "source": "user",
+  "context": "To install Kafka in Python, use pip install kafka-python. (source: faq1.md)\nDocker on Windows can be installed via Docker Desktop. (source: faq3.md)"
+}

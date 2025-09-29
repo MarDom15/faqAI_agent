@@ -7,7 +7,7 @@ from lloggeer import log_interaction
 
 # Hugging Face Inference API
 HF_API_KEY = os.getenv("HF_API_KEY")  # mets ta clé HF ici ou via .env
-API_URL = "https://api-inference.huggingface.co/models/tiiuae/falcon-7b-instruct"
+API_URL = "https://api-inference.huggingface.co/models/tiiuae/falcon-rw-1b"
 headers = {"Authorization": f"Bearer {HF_API_KEY}"}
 
 def query_hf(payload):
