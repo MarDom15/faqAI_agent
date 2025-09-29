@@ -1,6 +1,6 @@
 import random
-from app.hf_agent import generator
-from app.faq_index import faq_index
+from hf_agent import generator
+from faq_index import faq_index
 
 question_generation_prompt = """
 You are helping to create test questions for an AI agent that answers questions about a data engineering course.

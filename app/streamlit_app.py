@@ -1,30 +1,55 @@
-# streamlit_app.py
 import streamlit as st
-import asyncio
-from app.hf_agent import answer_question
-from app.lloggeer import log_interaction
+import requests
+import os
+from faq_index import search_faq
+from evaluator import simple_evaluator
+from lloggeer import log_interaction
 
-st.set_page_config(page_title="AI FAQ Agent", page_icon="🤖", layout="centered")
-st.title("🤖 AI FAQ Agent")
-st.caption("Ask questions about your course FAQ")
+# Hugging Face Inference API
+HF_API_KEY = os.getenv("HF_API_KEY")  # mets ta clé HF ici ou via .env
+API_URL = "https://api-inference.huggingface.co/models/tiiuae/falcon-7b-instruct"
+headers = {"Authorization": f"Bearer {HF_API_KEY}"}
 
-if "messages" not in st.session_state:
-    st.session_state.messages = []
+def query_hf(payload):
+    response = requests.post(API_URL, headers=headers, json=payload)
+    return response.json()
 
-# Display chat history
-for msg in st.session_state.messages:
-    with st.chat_message(msg["role"]):
-        st.markdown(msg["content"])
+def answer_question(question):
+    results = search_faq(question)
+    if results:
+        context = "\n".join([f"{r['content']} (source: {r['filename']})" for r in results])
+    else:
+        context = "No relevant FAQ found."
+    
+    prompt = f"Use the FAQ context to answer the question.\n\nContext:\n{context}\n\nQuestion: {question}\nAnswer:"
+    output = query_hf({"inputs": prompt})
+    
+    try:
+        generated_text = output[0]["generated_text"]
+    except:
+        generated_text = "Error with Hugging Face API."
+    
+    return generated_text, context
 
-if prompt := st.chat_input("Ask your question..."):
-    st.session_state.messages.append({"role": "user", "content": prompt})
-    with st.chat_message("user"):
-        st.markdown(prompt)
+# --- Streamlit UI ---
+st.title("🤖 HF FAQ Agent with Streamlit")
+st.write("Ask any question about the course FAQ!")
 
-    with st.chat_message("assistant"):
-        with st.spinner("Thinking..."):
-            answer, context = answer_question(prompt)
-            st.markdown(answer)
-            log_interaction(prompt, answer, context=context)
-
-    st.session_state.messages.append({"role": "assistant", "content": answer})
+question = st.text_input("Your Question:")
+if question:
+    answer, context = answer_question(question)
+    
+    st.subheader("Answer")
+    st.write(answer)
+    
+    st.subheader("Context")
+    st.write(context)
+    
+    # Evaluation
+    evaluation = simple_evaluator(question, answer, context)
+    st.subheader("Evaluation")
+    st.json(evaluation.dict())
+    
+    # Logging
+    log_file = log_interaction(question, answer, context=context)
+    st.success(f"Logged to {log_file}")

@@ -1,0 +1,7 @@
+{
+  "timestamp": "2025-09-29T12:32:28.346536+00:00",
+  "question": "How do I install Kafka in Python?",
+  "answer": "Use the FAQ context to answer the question.\n\nContext:\nTo install Kafka in Python, use pip install kafka-python. (source: faq1.md)\nDocker on Windows can be installed via Docker Desktop. (source: faq3.md)\n\nQuestion: How do I install Kafka in Python?\nAnswer: \n\nTo install Kafka in Python, you need to download the Docker image of Kafka from the Apache Kafka website and run it directly in Docker Desktop. Alternatively, you can install Kafka using pip install kafka-python to install it directly in Python. The Docker Container configuration will depend on your preferred configuration requirements.",
+  "source": "user",
+  "context": "To install Kafka in Python, use pip install kafka-python. (source: faq1.md)\nDocker on Windows can be installed via Docker Desktop. (source: faq3.md)"
+}

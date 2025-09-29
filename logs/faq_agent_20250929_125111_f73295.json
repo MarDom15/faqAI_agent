@@ -1,0 +1,7 @@
+{
+  "timestamp": "2025-09-29T12:51:11.442514+00:00",
+  "question": "Can I join the course late and still get a certificate?",
+  "answer": "Use the FAQ context to answer the question.\n\nContext:\nYou can join late and still get a certificate if you finish the capstone projects. (source: faq2.md)\nDocker on Windows can be installed via Docker Desktop. (source: faq3.md)\n\nQuestion: Can I join the course late and still get a certificate?\nAnswer: Yes, you can join the course late and still get a certificate. However, since a certificate is issued based on attendance, you will need to complete the course in order to receive a certificate.",
+  "source": "user",
+  "context": "You can join late and still get a certificate if you finish the capstone projects. (source: faq2.md)\nDocker on Windows can be installed via Docker Desktop. (source: faq3.md)"
+}

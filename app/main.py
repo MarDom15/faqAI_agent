@@ -1,7 +1,7 @@
 # main.py
-from app.hf_agent import answer_question
-from app.logger import log_interaction
-from app.evaluator import simple_evaluator
+from hf_agent import answer_question
+from lloggeer import log_interaction
+from evaluator import simple_evaluator
 
 if __name__ == "__main__":
     print("HF FAQ Agent ready! Type 'exit' to quit.")
