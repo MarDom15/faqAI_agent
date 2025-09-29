@@ -61,7 +61,30 @@ This repository contains the code, experiments, and notes I built while followin
 Question: How do I install Kafka in Python?  
 Answer: To install Kafka in Python, use `pip install kafka-python`. (source: faq1.md)
 
-## 🛠️ Tech Stack  
+---
+
+🚀 Day 6 of #100DaysOfCode  
+
+Today I made great progress with my AI FAQ Agent project:  
+
+✅ Integrated an interactive Streamlit UI 🎛️  
+✅ Optimized the model by switching from Falcon-7B to Falcon-RW-1B ⚡  
+✅ The agent can now efficiently answer questions from a custom FAQ knowledge base 📚  
+
+This lighter model makes the app much more usable on my local machine.  
+Next step: improve the interface and evaluate the agent with more real-world queries!  
+
+---
+## 🚀 Demo App
+
+Here is a preview of the Streamlit App:
+
+![Streamlit App](Apps/streamlit_app.png)
+
+
+
+---
+### 🛠️ Tech Stack  
 
 - Python 3.13  
 - Transformers (Hugging Face 🤗)  
