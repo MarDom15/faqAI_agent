@@ -179,7 +179,6 @@ I’m sharing my daily progress on **Twitter/X** with the hashtag **#AIAgent**.
 ---
 
 ## 📢 Connect with Me  
-- 🐦 **Twitter**  
-- 💼 **LinkedIn**  
-- 📧 **Gmail**  
-- 👨‍💻 Follow **Gregory** (course creator)  
+- 🐦 **Twitter**: [@TonPseudo](https://twitter.com/martialdomche)
+- 💼 **GitHub**: [TonPseudo](https://github.com/MarDom15)
+- 📧 **Gmail**: [ton.email@gmail.com](mailto:mdomche.email@gmail.com)
