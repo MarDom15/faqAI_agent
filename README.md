@@ -79,7 +79,7 @@ Next step: improve the interface and evaluate the agent with more real-world que
 
 Here is a preview of the Streamlit App:
 
-![Streamlit App](Apps/streamlit_app.png)
+![Streamlit App](https://github.com/MarDom15/faqAI_agent/blob/main/streamlit.png)
 
 
 
