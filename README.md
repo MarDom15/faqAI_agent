@@ -56,110 +56,130 @@ This repository contains the code, experiments, and notes I built while followin
   - Use AI to generate a more natural answer  
   - Log + evaluate the interaction automatically  
 
-✅ Example:  
+✅ **Example:**  
 ```text
 Question: How do I install Kafka in Python?  
 Answer: To install Kafka in Python, use `pip install kafka-python`. (source: faq1.md)
+```
 
 ---
 
-🚀 Day 6 of #100DaysOfCode  
+### 🚀 Day 6 — Streamlit App  
+Today I made great progress with my **AI FAQ Agent** project:
 
-Today I made great progress with my AI FAQ Agent project:  
-
-✅ Integrated an interactive Streamlit UI 🎛️  
-✅ Optimized the model by switching from Falcon-7B to Falcon-RW-1B ⚡  
-✅ The agent can now efficiently answer questions from a custom FAQ knowledge base 📚  
+✅ Integrated an interactive **Streamlit UI** 🎛️  
+✅ Optimized the model by switching from **Falcon-7B** to **Falcon-RW-1B** ⚡  
+✅ The agent can now efficiently answer questions from a **custom FAQ knowledge base** 📚  
 
 This lighter model makes the app much more usable on my local machine.  
-Next step: improve the interface and evaluate the agent with more real-world queries!  
-
----
-## 🚀 Demo App
-
-Here is a preview of the Streamlit App:
-
-![Streamlit App](https://github.com/MarDom15/faqAI_agent/blob/main/streamlit.png)
-
-
-
----
-### 🛠️ Tech Stack  
-
-- Python 3.13  
-- Transformers (Hugging Face 🤗)  
-- Falcon 7B Instruct (LLM)  
-- Pydantic for evaluation checks  
-- Pandas for test data  
-- TQDM for progress bars  
+Next step: improve the interface and evaluate the agent with more real-world queries!
 
 ---
 
- 📂 Project Structure  
+## 🚀 Demo App  
+Here is a preview of the **Streamlit App**:
 
+![Streamlit Demo](https://github.com/MarDom15/faqAI_agent/blob/main/streamlit.png?raw=true)
+
+---
+
+## 🛠️ Tech Stack  
+- **Python 3.13**  
+- **Transformers (Hugging Face 🤗)**  
+- **Falcon 7B Instruct / Falcon RW 1B (LLM)**  
+- **Streamlit** for UI  
+- **Pydantic** for evaluation checks  
+- **Pandas** for test data  
+- **TQDM** for progress bars  
+
+---
+
+## 📂 Project Structure  
 ```
 course/
-├── scripts/
-│   ├── agent_faq.py
-│   ├── 
-│   ├── 
-│   ├── 
-│   └── 
-├── logs/   # stores interaction logs
+├── app/
+│   ├── hf_agent.py
+│   ├── faq_index.py
+│   ├── evaluator.py
+│   ├── lloggeer.py
+│   ├── main.py
+│   └── streamlit_app.py
+├── logs/            # stores interaction logs
+├── requirements.txt
 └── README.md
 ```
 
 ---
 
- 🚀 How to Run  
+## 🚀 How to Run  
 
-1. Clone the repo:  
-
+### 1️⃣ Clone the repository  
 ```bash
 git clone https://github.com/yourusername/aihero.git
 cd aihero
 ```
 
-2. Create virtual environment & install requirements:  
-
+### 2️⃣ Create a virtual environment & install requirements  
 ```bash
 python -m venv .venv
-source .venv/bin/activate   # on Mac/Linux
-.venv\Scripts\activate      # on Windows
+# Mac/Linux
+source .venv/bin/activate
+# Windows
+.venv\Scripts\activate
 
 pip install -r requirements.txt
 ```
 
-3. Run the agent:  
-
+### 3️⃣ Run the CLI agent  
 ```bash
-python course/scripts/day5_hf_faq_agent.py
+python app/main.py
 ```
 
-4. Ask questions interactively 🎤  
+### 4️⃣ Run the Streamlit app  
+```bash
+streamlit run app/streamlit_app.py
+```
+
+Ask questions interactively 🎤
 
 ---
 
-## 🌍 Follow My Journey  
+## 📦 Requirements  
+Dependencies used in this project (saved in `requirements.txt`):
 
-I’m sharing my daily progress on **Twitter/X** with the hashtag **#AIAgent**.  
-👉 Come follow along and build with me!  
+```
+transformers
+huggingface_hub
+torch
+pydantic
+pandas
+tqdm
+streamlit
+```
 
-- 🧑‍💻 Follow Gregory (course creator)  
-- 🚀 Join me as I learn AI step by step  
+Install them with:  
+```bash
+pip install -r requirements.txt
+```
 
 ---
 
 ## ✅ Next Steps  
-
-- Optimize performance (GPU/Colab)  
-- Add vector search (e.g., with FAISS or ChromaDB)  
+- Optimize performance (**GPU/Colab**)  
+- Add **vector search** (e.g., FAISS or ChromaDB)  
 - Expand FAQ dataset with real course questions  
-- Improve evaluation with GPT-based metrics  
+- Improve evaluation with **GPT-based metrics**  
 
+---
+
+## 🌍 Follow My Journey  
+I’m sharing my daily progress on **Twitter/X** with the hashtag **#AIAgent**.  
+👉 Come follow along and build with me!  
+
+---
 
 ## 📢 Connect with Me  
-
-- 🐦 [Twitter](https://twitter.com/martialdomche)  
-- 💼 [LinkedIn](https://www.linkedin.com/in/mdomche)  
-- 📧 [Gmail](mailto:mdomche@gmail.com)  
+- 🐦 **Twitter**  
+- 💼 **LinkedIn**  
+- 📧 **Gmail**  
+- 👨‍💻 Follow **Gregory** (course creator)  
